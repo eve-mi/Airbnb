@@ -59,23 +59,6 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     #5.2. recency review feature
     df['days_since_last_review'] = (df['last_scraped'] - df['last_review']).dt.days.astype('Int64')
 
-    #8. remove price related columns from the dataset since could leak price info
-    #df = df.drop(columns=['price_quote_checkin_date', 'price_quote_checkout_date', 'price_quote_price_per_night', 'price_quote_total_price', 'price_quote_raw', 'estimated_revenue_l365d'])
-
-    #9. replace the missing values
-    #for columns with description/text, replace by 'unknown
-    df['source'] = df['source'].fillna('unknown')
-    df['host_about'] = df['host_about'].fillna('unknown')
-    df['license'] = df['license'].fillna('unknown')
-    df['description'] = df['description'].fillna('unknown')
-    df['host_location'] = df['host_location'].fillna('unknown')
-    #use median if numeric and missing less than 10%
-    for col in df.select_dtypes(include=['number']).columns:
-        if df[col].isna().sum() < len(df) * 0.1:
-            df[col] = df[col].fillna(df[col].median())
-    #for reviews_per_month, replace by 0 if missing bc if reviews_per_month is missing, it alsways means n° of reviews is 0
-    df['reviews_per_month'] = df['reviews_per_month'].fillna(0)
-
     #6. remove implausible vales
     df = df[df['price'] > 10]#too low prices
     df = df[df['minimum_nights'] < df['maximum_nights']]#if minimum nights is higher than maximum nights, it's an error
