@@ -1,0 +1,108 @@
+,Column,Data type,Meaning,Missing values (%)
+0,id,int64,Unique identifier of the Airbnb listing.,0.0
+1,listing_url,str,URL of the Airbnb listing.,0.0
+2,scrape_id,int64,Identifier of the data collection session.,0.0
+3,last_scraped,datetime64[us],Date on which the listing was last scraped.,0.0
+4,source,str,Source or method through which the listing data was collected.,54.98
+5,name,str,Title of the Airbnb listing.,0.0
+6,description,str,Description written for the listing.,0.57
+7,picture_url,str,URL of the listing's main picture.,0.0
+8,host_id,int64,Unique identifier of the host.,0.0
+9,host_url,str,URL of the host's Airbnb profile.,0.0
+10,host_profile_id,int64,Host profile identifier.,0.0
+11,host_profile_url,str,URL of the host's profile.,0.0
+12,host_name,str,Name displayed on the host's profile.,0.0
+13,host_since,period[M],Date on which the host joined Airbnb.,100.0
+14,hosts_time_as_user_years,int64,Number of years the host has been an Airbnb user.,0.0
+15,hosts_time_as_user_months,int64,Number of months the host has been an Airbnb user.,0.0
+16,hosts_time_as_host_years,int64,Number of years the host has been hosting on Airbnb.,0.0
+17,hosts_time_as_host_months,int64,Number of months the host has been hosting on Airbnb.,0.0
+18,host_location,str,Location provided by the host.,15.97
+19,host_about,str,Description of the host.,56.37
+20,host_is_superhost,bool,Whether the host has Superhost status.,0.0
+21,host_picture_url,str,URL of the host's profile picture.,0.0
+22,host_listings_count,int64,Number of listings associated with the host.,0.0
+23,host_total_listings_count,float64,Variable retained in the cleaned dataset.,100.0
+24,host_verifications,bool,Verification methods completed by the host.,100.0
+25,host_has_profile_pic,bool,Whether the host has a profile picture.,0.0
+26,host_identity_verified,bool,Whether the host's identity has been verified.,0.0
+27,neighbourhood,int64,Neighbourhood reported for the listing.,100.0
+28,neighbourhood_cleansed,str,Standardised neighbourhood assigned to the listing.,0.0
+29,latitude,float64,Geographical latitude of the listing.,0.0
+30,longitude,float64,Geographical longitude of the listing.,0.0
+31,property_type,str,Type of property being rented.,0.0
+32,room_type,str,Type of accommodation offered (e.g. entire home or private room).,0.0
+33,accommodates,int64,Maximum number of guests the listing can accommodate.,0.0
+34,bathrooms,float64,Number of bathrooms in the listing.,100.0
+35,bathrooms_text,str,Textual description of the bathroom arrangements.,0.09
+36,bedrooms,float64,Number of bedrooms.,0.03
+37,beds,float64,Number of beds.,1.46
+38,amenities,object,List of amenities available in the listing.,0.0
+39,price,float64,Nightly listing price.,44.91
+40,price_quote_checkin_date,datetime64[us],Variable retained in the cleaned dataset.,41.84
+41,price_quote_checkout_date,datetime64[us],Variable retained in the cleaned dataset.,41.84
+42,price_quote_total_price,float64,Variable retained in the cleaned dataset.,44.91
+43,price_quote_price_per_night,float64,Variable retained in the cleaned dataset.,44.91
+44,price_quote_raw,str,Variable retained in the cleaned dataset.,41.84
+45,minimum_nights,float64,Minimum number of nights per booking.,0.7
+46,maximum_nights,float64,Maximum number of nights per booking.,0.7
+47,minimum_minimum_nights,float64,Minimum minimum-night requirement across the relevant calendar period.,0.7
+48,maximum_minimum_nights,float64,Maximum minimum-night requirement across the relevant calendar period.,0.7
+49,minimum_maximum_nights,float64,Minimum maximum-night limit across the relevant calendar period,0.7
+50,maximum_maximum_nights,float64,Maximum maximum-night limit across the relevant calendar period,0.7
+51,minimum_nights_avg_ntm,float64,Average minimum-night requirement for the next twelve months.,0.0
+52,maximum_nights_avg_ntm,float64,Average maximum-night limit for the next twelve months.,0.0
+53,has_availability,bool,Whether the listing is reported as available for booking.,0.52
+54,availability_30,int64,Number of available days in the next 30 days.,0.0
+55,availability_60,int64,Number of available days in the next 60 days.,0.0
+56,availability_90,int64,Number of available days in the next 90 days.,0.0
+57,availability_365,int64,Number of available days in the next 365 days,0.0
+58,calendar_last_scraped,datetime64[us],Date on which the availability calendar was last scraped.,0.0
+59,number_of_reviews,int64,Total number of reviews received by the listing,0.0
+60,number_of_reviews_ltm,int64,Number of reviews received in the last twelve months,0.0
+61,number_of_reviews_l30d,int64,Number of reviews received in the last 30 days,0.0
+62,availability_eoy,int64,Availability information for the end of the year,0.0
+63,number_of_reviews_ly,int64,Number of reviews received in the previous year,0.0
+64,estimated_occupancy_l365d,int64,Estimated occupancy over the last 365 days,0.0
+65,estimated_revenue_l365d,float64,Variable retained in the cleaned dataset.,44.91
+66,first_review,datetime64[us],Date of the first review,18.26
+67,last_review,datetime64[us],Date of the most recent review,18.26
+68,review_scores_rating,float64,Overall guest rating,18.26
+69,review_scores_accuracy,float64,Guest rating for listing accuracy.,18.28
+70,review_scores_cleanliness,float64,Guest rating for cleanliness.,18.26
+71,review_scores_checkin,float64,Guest rating for the check-in experience,18.29
+72,review_scores_communication,float64,Guest rating for host communication,18.28
+73,review_scores_location,float64,Guest rating for the listing's location,18.3
+74,review_scores_value,float64,Guest rating for value for money.,18.3
+75,license,str,Licence or registration information for the listing.,37.25
+76,calculated_host_listings_count,int64,Number of listings managed by the host.,0.0
+77,calculated_host_listings_count_entire_homes,int64,Number of entire-home listings managed by the host,0.0
+78,calculated_host_listings_count_private_rooms,int64,Number of private-room listings managed by the host.,0.0
+79,calculated_host_listings_count_shared_rooms,int64,Number of shared-room listings managed by the host,0.0
+80,reviews_per_month,float64,Average number of reviews received per month.,18.26
+81,license_type,str,Variable retained in the cleaned dataset.,0.0
+82,amenity_kitchen,int64,Variable retained in the cleaned dataset.,0.0
+83,amenity_wifi,int64,Variable retained in the cleaned dataset.,0.0
+84,amenity_smoke alarm,int64,Variable retained in the cleaned dataset.,0.0
+85,amenity_essentials,int64,Variable retained in the cleaned dataset.,0.0
+86,amenity_hot water,int64,Variable retained in the cleaned dataset.,0.0
+87,amenity_hair dryer,int64,Variable retained in the cleaned dataset.,0.0
+88,amenity_heating,int64,Variable retained in the cleaned dataset.,0.0
+89,amenity_dishes and silverware,int64,Variable retained in the cleaned dataset.,0.0
+90,amenity_bed linens,int64,Variable retained in the cleaned dataset.,0.0
+91,amenity_hangers,int64,Variable retained in the cleaned dataset.,0.0
+92,amenity_washer,int64,Variable retained in the cleaned dataset.,0.0
+93,amenity_cooking basics,int64,Variable retained in the cleaned dataset.,0.0
+94,amenity_iron,int64,Variable retained in the cleaned dataset.,0.0
+95,amenity_refrigerator,int64,Variable retained in the cleaned dataset.,0.0
+96,amenity_microwave,int64,Variable retained in the cleaned dataset.,0.0
+97,amenity_tv,int64,Variable retained in the cleaned dataset.,0.0
+98,amenity_shampoo,int64,Variable retained in the cleaned dataset.,0.0
+99,amenity_hot water kettle,int64,Variable retained in the cleaned dataset.,0.0
+100,amenity_dedicated workspace,int64,Variable retained in the cleaned dataset.,0.0
+101,amenity_oven,int64,Variable retained in the cleaned dataset.,0.0
+102,shared_bathrooms,bool,Whether the listing has shared bathroom facilities,0.0
+103,days_since_last_review,Int64,Number of days between the reference date and the last review.,12.95
+104,reviews_last_12_months,float64,Number of reviews recorded in the last twelve months,0.0
+105,last_review_from_reviews,datetime64[us],Most recent review date calculated from the reviews data.,12.95
+106,days_since_last_review_from_reviews,float64,"Days elapsed since the most recent review, calculated from the reviews data.",12.95
