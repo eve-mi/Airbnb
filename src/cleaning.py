@@ -30,7 +30,7 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     df = df.drop(columns=['neighborhood_overview'])
     df['host_since'] = df.apply(lambda row: row['last_scraped'] - pd.DateOffset(years=int(row['hosts_time_as_host_years']), months=int(row['hosts_time_as_host_months'])), axis=1).dt.to_period("M")
     # drop the col related to host reponse
-    df = df.drop(columns=['host_response_time', 'host_response_rate', 'host_acceptance_rate', 'host_thumbnail_url', 'host_neighbourhood', 'host_total_listings_count', 'neighbourhood_group_cleansed', 'calendar_updated', 'instant_bookable'])
+    df = df.drop(columns=['host_response_time', 'host_response_rate', 'host_acceptance_rate', 'host_thumbnail_url', 'host_neighbourhood', 'neighbourhood_group_cleansed', 'calendar_updated', 'instant_bookable'])
     # host verified if identity is verified and they have a profile pic
     mask = df['host_identity_verified'] & df['host_has_profile_pic']
     df['host_verifications'] = mask
