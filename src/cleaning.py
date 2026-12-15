@@ -66,7 +66,103 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     PROJECT_ROOT = Path(__file__).resolve().parent.parent
     reviews = pd.read_csv(PROJECT_ROOT / 'data/reviews.csv.gz')
     df = add_review_features(df, reviews)
+ 
+    #8. validation checks
+    #ID should not be null and should be unique
+    assert df['id'].notna().all()
+    assert df['id'].is_unique
 
+   #price should be numeric,not null and greater than 10
+    assert pd.api.types.is_numeric_dtype(df['price'])
+    assert df['price'].notna().all() 
+    assert (df['price'] > 10).all() 
+
+    #Minimum and max nights
+    assert (df['minimum_nights'] > 0).all()
+    assert (df['minimum_nights'] < df['maximum_nights']).all()
+
+    # Check availability ranges
+    assert df['availability_30'].between(0, 30).all()
+    assert df['availability_60'].between(0, 60).all()
+    assert df['availability_90'].between(0, 90).all()
+    assert df['availability_365'].between(0, 365).all()
+
+    #other data consistency
+    mask = df['first_review'].notna() & df['last_review'].notna()
+    assert (df.loc[mask, 'first_review'] <= df.loc[mask, 'last_review']).all()
+    mask = df['last_review'].notna()
+    assert (df.loc[mask, 'last_review'] <= df.loc[mask, 'last_scraped']).all()
+    mask = df['last_review_from_reviews'].notna()
+    assert (df.loc[mask, 'last_review_from_reviews'] <= df.loc[mask, 'last_scraped']).all()
+
+    #review count not negative, recency not negative
+    assert (df['number_of_reviews'] >= 0).all()
+    assert (df['reviews_last_12_months'] >= 0).all()
+    assert (df['days_since_last_review'].dropna() >= 0).all()
+    assert (df['days_since_last_review_from_reviews'].dropna() >= 0).all()
+
+    #neighbourhood numbers are between 1 & 9.Lyon has 9 arrondisements
+    assert df['neighbourhood'].between(1, 9).all()
+    #The number of bathrooms is non-negative
+    assert (df['bathrooms'].dropna() >= 0).all()
+
+    #check for valid boolean columns
+        
+    boolean_columns = [
+        'host_is_superhost',
+        'host_has_profile_pic',
+        'host_identity_verified',
+        'has_availability',
+        'host_verifications',
+        'shared_bathrooms'
+    ]
+
+    for col in boolean_columns:
+        assert pd.api.types.is_bool_dtype(df[col]), f"Invalid boolean type: {col}"
+
+    ## Check numerical data types
+    numerical_columns = [
+    'price',
+    'minimum_nights',
+    'maximum_nights',
+    'bathrooms',
+    'neighbourhood',
+    'number_of_reviews',
+    'reviews_per_month',
+    'reviews_last_12_months',
+    'days_since_last_review',
+    'days_since_last_review_from_reviews',
+    'availability_30',
+    'availability_60',
+    'availability_90',
+    'availability_365'
+    ]
+    for col in numerical_columns:
+        assert pd.api.types.is_numeric_dtype(df[col]), f"Invalid numerical type: {col}"
+
+    # Amenity indicators
+    amenity_columns = df.filter(like='amenity_').columns
+    assert len(amenity_columns) == 20
+    for col in amenity_columns:
+        assert df[col].isin([0, 1]).all(), f"Invalid amenity values: {col}"
+    
+    ## Check datetime data types
+    date_columns = [
+    'price_quote_checkin_date',
+    'price_quote_checkout_date',
+    'calendar_last_scraped',
+    'first_review',
+    'last_review',
+    'last_scraped',
+    'last_review_from_reviews'
+    ]
+    for col in date_columns:
+        assert pd.api.types.is_datetime64_any_dtype(df[col]), f"Invalid datetime type: {col}"
+
+    #Check mobility lease listings
+    mask = df['license'] == 'mobility_lease_only'
+    assert (df.loc[mask, 'minimum_nights'] < 90).all()
+    
     return df
 
 
