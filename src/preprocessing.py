@@ -1,6 +1,8 @@
 import pandas as pd
 import json
 from pathlib import Path
+from sklearn.preprocessing import LabelEncoder
+
 
 def preprocessing_LR(raw: pd.DataFrame) -> pd.DataFrame:
 
@@ -51,5 +53,10 @@ def preprocessing_Cluster(raw: pd.DataFrame) -> pd.DataFrame:
             df[col] = df[col].fillna(df[col].median())
     #for reviews_per_month, replace by 0 if missing bc if reviews_per_month is missing, it alsways means n° of reviews is 0
     df['reviews_per_month'] = df['reviews_per_month'].fillna(0)
+    #for license_type, create a new column based on the license
+    df['license_type'] = 'numeric_or_other'
+    df.loc[df['license'].str.contains('mobility lease', case=False, na=False),'license_type'] = 'mobility_lease_only'
+    df.loc[df['license'].str.contains('hotel-type', case=False, na=False),'license_type'] = 'hotel_type_exempt'
+
 
     return df

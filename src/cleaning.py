@@ -46,7 +46,7 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     #normalize amenities
     df['amenities'] = df['amenities'].map(lambda x: (pd.Series(x,dtype='string').str.replace(r'\s+', ' ').str.lower().str.strip().tolist()))
     #find 17 most popular amenities (where frequency is above 50%)
-    top_amenities = df["amenities"].explode().value_counts()[:17].index
+    top_amenities = df["amenities"].explode().value_counts()[:16].index
     #add columns for the top 17 amenities, with 1 if the listing has it and 0 if not
     temp_df = df["amenities"].apply(lambda x: pd.Series({'amenity_'+amenity: 1 if amenity in x else 0 for amenity in top_amenities}))
     df = pd.concat([df, temp_df], axis=1)
