@@ -9,9 +9,7 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
 
     #remove the dollar sign in the price and ùake it type float
     df['price'] = pd.to_numeric(df['price'].str.replace(r'[$,]', '', regex=True),errors='coerce')    
-    #the rows without any price don't have any availability so they're not available, 
-    #we shouldn't consider them (and not replace the values bc they are missing for a reason)
-    df = df.dropna(subset=['price'], ignore_index =True)
+    
 
     #5.1 Check column consistency (boolean, dates, int)
     #dates
@@ -69,8 +67,6 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     reviews = pd.read_csv(PROJECT_ROOT / 'data/reviews.csv.gz')
     df = add_review_features(df, reviews)
 
-
-    
     return df
 
 
